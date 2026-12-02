@@ -13,7 +13,7 @@ import java.util.regex.Pattern;
 public final class NameNormalizer {
 
     private static final Pattern LEADING_SAPAAN = Pattern.compile(
-            "(?i)^(?:bapak|pak|ibu|bu|dosen)\\s+"
+            "(?i)^(?:bapak|pak|ibu|bu|dosen|king|tuan|sir|mr|mrs)\\s+"
     );
 
     private static final Pattern TITLE_TOKEN = Pattern.compile(

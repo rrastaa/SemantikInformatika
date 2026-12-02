@@ -1122,7 +1122,23 @@ public class OntologyService {
             String primaryType,
             Map<String, Map<String, Object>> target) {
         if ("Dosen".equals(primaryType)) {
-            // Peer lecturers sharing the same BidangKeahlian
+            // 1. Prioritize peer lecturers teaching the same MataKuliah
+            String coursePeers = """
+                PREFIX : <http://example.org/ontologi-informatika#>
+                SELECT DISTINCT ?other ?mkName WHERE {
+                    { <%s> :mengampu ?c1 . } UNION { ?c1 :diampuOleh <%s> . }
+                    ?c1 :diselenggarakanUntuk ?mk .
+                    ?c2 :diselenggarakanUntuk ?mk .
+                    { ?other :mengampu ?c2 . } UNION { ?c2 :diampuOleh ?other . }
+                    ?other a :Dosen .
+                    FILTER(?other != <%s>)
+                    OPTIONAL { ?mk :nama ?mkName }
+                }
+                LIMIT 15
+                """.formatted(uri, uri, uri);
+            addPeersFromSparql(coursePeers, "other", "mkName", "Sama-sama mengampu ", "Dosen Terkait", target);
+
+            // 2. Peer lecturers sharing the same BidangKeahlian
             String areaPeers = """
                 PREFIX : <http://example.org/ontologi-informatika#>
                 SELECT DISTINCT ?other ?areaName WHERE {
@@ -1134,21 +1150,22 @@ public class OntologyService {
                 LIMIT 12
                 """.formatted(uri, uri);
             addPeersFromSparql(areaPeers, "other", "areaName", "Sama-sama ahli ", "Dosen Terkait", target);
-
-            // Peer lecturers teaching the same MataKuliah
-            String coursePeers = """
-                PREFIX : <http://example.org/ontologi-informatika#>
-                SELECT DISTINCT ?other ?mkName WHERE {
-                    <%s> :mengampu ?c1 . ?c1 :diselenggarakanUntuk ?mk .
-                    ?c2 :diselenggarakanUntuk ?mk . ?other a :Dosen ; :mengampu ?c2 .
-                    FILTER(?other != <%s>)
-                    OPTIONAL { ?mk :nama ?mkName }
-                }
-                LIMIT 12
-                """.formatted(uri, uri);
-            addPeersFromSparql(coursePeers, "other", "mkName", "Sama-sama mengampu ", "Dosen Terkait", target);
         } else if ("MataKuliah".equals(primaryType)) {
-            // Peer courses sharing the same Kompetensi
+            // 1. Prioritize peer courses taught by the same lecturer
+            String lecturerPeers = """
+                PREFIX : <http://example.org/ontologi-informatika#>
+                SELECT DISTINCT ?other ?dosenName WHERE {
+                    ?c1 :diselenggarakanUntuk <%s> ; :diampuOleh ?d .
+                    ?c2 :diampuOleh ?d ; :diselenggarakanUntuk ?other .
+                    ?other a :MataKuliah .
+                    FILTER(?other != <%s>)
+                    OPTIONAL { ?d :nama ?dosenName }
+                }
+                LIMIT 10
+                """.formatted(uri, uri);
+            addPeersFromSparql(lecturerPeers, "other", "dosenName", "Diampu dosen sama: ", "Mata Kuliah Terkait", target);
+
+            // 2. Peer courses sharing the same Kompetensi
             String compPeers = """
                 PREFIX : <http://example.org/ontologi-informatika#>
                 SELECT DISTINCT ?other ?compName WHERE {
@@ -1160,6 +1177,58 @@ public class OntologyService {
                 LIMIT 8
                 """.formatted(uri, uri);
             addPeersFromSparql(compPeers, "other", "compName", "Kompetensi sama: ", "Mata Kuliah Terkait", target);
+        } else if ("PenyelenggaraanMataKuliah".equals(primaryType)) {
+            // 1. Other classes for the same MataKuliah
+            String sameCourse = """
+                PREFIX : <http://example.org/ontologi-informatika#>
+                SELECT DISTINCT ?other ?mkName WHERE {
+                    <%s> :diselenggarakanUntuk ?mk .
+                    ?other a :PenyelenggaraanMataKuliah ; :diselenggarakanUntuk ?mk .
+                    FILTER(?other != <%s>)
+                    OPTIONAL { ?mk :nama ?mkName }
+                }
+                LIMIT 10
+                """.formatted(uri, uri);
+            addPeersFromSparql(sameCourse, "other", "mkName", "Mata kuliah sama: ", "Kelas Terkait", target);
+
+            // 2. Other classes taught by the same lecturer
+            String sameDosen = """
+                PREFIX : <http://example.org/ontologi-informatika#>
+                SELECT DISTINCT ?other ?dosenName WHERE {
+                    <%s> :diampuOleh ?d .
+                    ?other a :PenyelenggaraanMataKuliah ; :diampuOleh ?d .
+                    FILTER(?other != <%s>)
+                    OPTIONAL { ?d :nama ?dosenName }
+                }
+                LIMIT 10
+                """.formatted(uri, uri);
+            addPeersFromSparql(sameDosen, "other", "dosenName", "Dosen pengampu sama: ", "Kelas Terkait", target);
+        } else if ("Mahasiswa".equals(primaryType)) {
+            // 1. Peer students in the same angkatan
+            String sameAngkatan = """
+                PREFIX : <http://example.org/ontologi-informatika#>
+                SELECT DISTINCT ?other ?ang WHERE {
+                    <%s> :angkatan ?ang .
+                    ?other a :Mahasiswa ; :angkatan ?ang .
+                    FILTER(?other != <%s>)
+                }
+                LIMIT 10
+                """.formatted(uri, uri);
+            addPeersFromSparql(sameAngkatan, "other", "ang", "Angkatan sama: ", "Mahasiswa Terkait", target);
+        } else if ("RuangKelas".equals(primaryType) || "Ruangan".equals(primaryType)
+                || "RuangSeminar".equals(primaryType) || "Laboratorium".equals(primaryType)) {
+            // Peer rooms in the same Gedung & Lantai
+            String sameFloor = """
+                PREFIX : <http://example.org/ontologi-informatika#>
+                SELECT DISTINCT ?other ?gedungName WHERE {
+                    <%s> :beradaDiGedung ?g ; :lantai ?l .
+                    ?other :beradaDiGedung ?g ; :lantai ?l .
+                    FILTER(?other != <%s>)
+                    OPTIONAL { ?g :nama ?gedungName }
+                }
+                LIMIT 10
+                """.formatted(uri, uri);
+            addPeersFromSparql(sameFloor, "other", "gedungName", "Lantai sama di Gedung ", "Ruangan Terkait", target);
         }
     }
 

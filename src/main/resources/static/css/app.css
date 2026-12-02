@@ -912,6 +912,40 @@ mark.hl {
     line-height: 1.4;
 }
 
+.extra-cards {
+    margin-top: 10px;
+}
+
+.extra-cards[hidden] {
+    display: none;
+}
+
+.see-more-btn {
+    margin-top: 10px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.see-more-btn:hover {
+    background: var(--blue-soft);
+    border-color: #b8c7ff;
+}
+
+.see-more-arrow {
+    font-size: 14px;
+    line-height: 1;
+}
+
 .rel-chips-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));

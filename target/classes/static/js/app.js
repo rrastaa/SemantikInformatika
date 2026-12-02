@@ -542,6 +542,47 @@ function renderEntityDetail(entity) {
     renderDetailTabBody(entity);
 }
 
+function renderCollapsibleCards(items, gridClass, renderCardFn, limit = 3) {
+    if (!items || !items.length) return '';
+    const visible = items.slice(0, limit).map(renderCardFn).join('');
+    if (items.length <= limit) {
+        return `<div class="${gridClass}">${visible}</div>`;
+    }
+    const extraCount = items.length - limit;
+    const hidden = items.slice(limit).map(renderCardFn).join('');
+    return `
+        <div class="collapsible-cards" data-extra-count="${extraCount}">
+            <div class="${gridClass}">${visible}</div>
+            <div class="${gridClass} extra-cards" hidden>${hidden}</div>
+            <button type="button" class="see-more-btn" aria-expanded="false">
+                <span class="see-more-label">See more (${extraCount} more)</span>
+                <span class="see-more-arrow" aria-hidden="true">⌄</span>
+            </button>
+        </div>
+    `;
+}
+
+function bindSeeMoreToggles(container) {
+    for (const btn of container.querySelectorAll('.see-more-btn')) {
+        btn.addEventListener('click', () => {
+            const wrapper = btn.closest('.collapsible-cards');
+            const extra = wrapper.querySelector('.extra-cards');
+            const label = btn.querySelector('.see-more-label');
+            const arrow = btn.querySelector('.see-more-arrow');
+            const expanded = !extra.hidden;
+            extra.hidden = expanded;
+            btn.setAttribute('aria-expanded', String(!expanded));
+            if (expanded) {
+                label.textContent = `See more (${wrapper.dataset.extraCount} more)`;
+                arrow.textContent = '⌄';
+            } else {
+                label.textContent = 'See less';
+                arrow.textContent = '⌃';
+            }
+        });
+    }
+}
+
 function renderDetailTabBody(entity) {
     const container = $('detailTabBody');
     if (state.activeDetailTab === 'overview') {
@@ -562,18 +603,16 @@ function renderDetailTabBody(entity) {
                     <h3>${escapeHtml(sec.title)}</h3>
                     <span class="section-count">${sec.count}</span>
                 </div>
-                <div class="overview-cards-grid">
-                    ${(sec.items || []).map(item => `
-                        <button type="button" class="overview-entity-card" data-uri="${escapeHtml(item.uri)}">
-                            <div class="entity-icon sm">${getEntityIconSvg(item.type)}</div>
-                            <div class="overview-entity-info">
-                                <span class="overview-entity-name">${escapeHtml(item.name)}</span>
-                                <span class="overview-entity-sub">${escapeHtml(item.subtitle || item.typeLabel || item.type)}</span>
-                            </div>
-                            <span class="card-arrow">→</span>
-                        </button>
-                    `).join('')}
-                </div>
+                ${renderCollapsibleCards(sec.items || [], 'overview-cards-grid', item => `
+                    <button type="button" class="overview-entity-card" data-uri="${escapeHtml(item.uri)}">
+                        <div class="entity-icon sm">${getEntityIconSvg(item.type)}</div>
+                        <div class="overview-entity-info">
+                            <span class="overview-entity-name">${escapeHtml(item.name)}</span>
+                            <span class="overview-entity-sub">${escapeHtml(item.subtitle || item.typeLabel || item.type)}</span>
+                        </div>
+                        <span class="card-arrow">→</span>
+                    </button>
+                `)}
             </div>
         `).join('');
 
@@ -596,21 +635,19 @@ function renderDetailTabBody(entity) {
                         <h3>${escapeHtml(groupTitle)}</h3>
                         <span class="section-count">${items.length}</span>
                     </div>
-                    <div class="related-cards-grid">
-                        ${items.map(r => `
-                            <button type="button" class="related-entity-card" data-uri="${escapeHtml(r.uri)}">
-                                <div class="related-card-top">
-                                    ${renderEntityVisual(r.type, r.photoUrl, r.name, 'sm')}
-                                    <div class="related-card-title-wrap">
-                                        <span class="related-card-type">${escapeHtml(r.typeLabel || r.type)}</span>
-                                        <span class="related-card-name">${escapeHtml(r.name)}</span>
-                                    </div>
-                                    <span class="card-arrow">→</span>
+                    ${renderCollapsibleCards(items, 'related-cards-grid', r => `
+                        <button type="button" class="related-entity-card" data-uri="${escapeHtml(r.uri)}">
+                            <div class="related-card-top">
+                                ${renderEntityVisual(r.type, r.photoUrl, r.name, 'sm')}
+                                <div class="related-card-title-wrap">
+                                    <span class="related-card-type">${escapeHtml(r.typeLabel || r.type)}</span>
+                                    <span class="related-card-name">${escapeHtml(r.name)}</span>
                                 </div>
-                                <div class="related-reason-badge">${escapeHtml(r.relationLabel)}</div>
-                            </button>
-                        `).join('')}
-                    </div>
+                                <span class="card-arrow">→</span>
+                            </div>
+                            <div class="related-reason-badge">${escapeHtml(r.relationLabel)}</div>
+                        </button>
+                    `)}
                 </div>
             `).join('');
 
@@ -624,6 +661,7 @@ function renderDetailTabBody(entity) {
 
         container.innerHTML = overviewHtml + sectionsHtml + emptyNote + relatedHtml;
         bindEntityCardClicks(container);
+        bindSeeMoreToggles(container);
     } else if (state.activeDetailTab === 'properties') {
         const props = entity.properties || [];
         if (!props.length) {
@@ -677,18 +715,17 @@ function renderDetailTabBody(entity) {
             return `
                 <div class="rel-group">
                     <h3 class="rel-group-title">${escapeHtml(group.predicateLabel)}${escapeHtml(dirBadge)} · ${group.count}</h3>
-                    <div class="rel-chips-grid">
-                        ${(group.items || []).map(item => `
-                            <button type="button" class="rel-card" data-uri="${escapeHtml(item.uri)}">
-                                <span class="rel-card-meta">${escapeHtml(item.typeLabel || item.type)}</span>
-                                <span class="rel-card-name">${escapeHtml(item.name)}</span>
-                            </button>
-                        `).join('')}
-                    </div>
+                    ${renderCollapsibleCards(group.items || [], 'rel-chips-grid', item => `
+                        <button type="button" class="rel-card" data-uri="${escapeHtml(item.uri)}">
+                            <span class="rel-card-meta">${escapeHtml(item.typeLabel || item.type)}</span>
+                            <span class="rel-card-name">${escapeHtml(item.name)}</span>
+                        </button>
+                    `)}
                 </div>
             `;
         }).join('');
         bindEntityCardClicks(container);
+        bindSeeMoreToggles(container);
     }
 }
 
