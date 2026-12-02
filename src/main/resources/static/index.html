@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informatika Knowledge Explorer</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <header class="top">
+        <a href="/" class="brand" id="brandHome">INFORMATIKA<b>.</b>EXPLORER</a>
+        <nav class="nav" aria-label="Navigasi utama">
+            <button class="active" data-tab="explore" type="button">Explore</button>
+            <button data-tab="sparql" type="button">SPARQL Query</button>
+        </nav>
+        <div class="status" id="connectionStatus">● Checking ontology...</div>
+    </header>
+
+    <main class="wrap">
+        <!-- EXPLORE PANEL -->
+        <section id="explore" class="panel active">
+            <div class="hero">
+                <div class="eyebrow">Semantic Knowledge Graph · Apache Jena</div>
+                <h1>Informatika Knowledge Explorer</h1>
+                <p>Jelajahi dosen, mahasiswa, mata kuliah, kelas, jadwal, bidang keahlian, dan relasi akademik Program Studi Informatika langsung dari ontology RDF/OWL.</p>
+            </div>
+
+            <form class="search" id="searchForm" role="search">
+                <span class="search-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </span>
+                <input id="keyword" type="search" placeholder="Cari nama dosen (mis. Pak Eka), mata kuliah, NIM, ruangan, atau tanyakan relasi..." autocomplete="off" aria-label="Cari entitas atau relasi ontology">
+                <button type="button" class="clear-btn" id="clearSearchBtn" aria-label="Hapus pencarian" hidden>✕</button>
+                <button class="primary" type="submit" id="searchButton">Search</button>
+            </form>
+
+            <div class="examples-bar" aria-label="Contoh pencarian">
+                <span class="examples-label">Coba:</span>
+                <button type="button" class="example-chip" data-query="Pak Eka">Pak Eka</button>
+                <button type="button" class="example-chip" data-query="Novrido Charibaldi">Novrido Charibaldi</button>
+                <button type="button" class="example-chip" data-query="Mata kuliah yang diampu Pak Eka">Mata kuliah yang diampu Pak Eka</button>
+                <button type="button" class="example-chip" data-query="Daftar dosen">Daftar dosen</button>
+                <button type="button" class="example-chip" data-query="Jadwal hari Senin">Jadwal hari Senin</button>
+                <button type="button" class="example-chip" data-query="Pemrograman Berorientasi Objek">Pemrograman Berorientasi Objek</button>
+            </div>
+
+            <div class="stats" id="ontologyStats">
+                <div class="stat">Triples: <strong id="tripleCount">Memuat...</strong></div>
+                <div class="stat">Classes: <strong id="classCount">-</strong></div>
+                <div class="stat">Individuals: <strong id="individualCount">-</strong></div>
+                <div class="stat">Object Properties: <strong id="objectPropCount">-</strong></div>
+                <div class="stat">Datatype Properties: <strong id="dataPropCount">-</strong></div>
+            </div>
+
+            <div class="filter-bar" id="typeFilters" aria-label="Filter tipe entitas"></div>
+
+            <div class="section-head">
+                <div>
+                    <h2 id="resultsTitle">Search results</h2>
+                </div>
+                <span class="muted" id="searchMessage">Belum ada pencarian.</span>
+            </div>
+
+            <div id="searchResults">
+                <div class="empty">Masukkan kata kunci atau pilih salah satu contoh di atas untuk mulai menjelajahi ontology.</div>
+            </div>
+        </section>
+
+        <!-- ENTITY DETAIL VIEW -->
+        <section id="entityDetail" class="panel" aria-live="polite">
+            <div class="detail-topbar">
+                <button type="button" class="back-btn" id="backToSearchBtn">← Back to Search</button>
+                <nav class="breadcrumb" id="detailBreadcrumb" aria-label="Breadcrumb"></nav>
+            </div>
+            <div id="detailContent">
+                <div class="empty">Memuat detail entitas...</div>
+            </div>
+        </section>
+
+        <!-- SPARQL WORKBENCH PANEL -->
+        <section id="sparql" class="panel">
+            <div class="hero">
+                <div class="eyebrow">Query workspace · Apache Jena</div>
+                <h1>SPARQL Query Workbench</h1>
+                <p>Tulis dan jalankan query SPARQL secara langsung terhadap ontology Program Studi Informatika. Gunakan template untuk mulai mengeksplorasi data.</p>
+            </div>
+            <div class="section-head">
+                <h2>Query editor</h2>
+                <span class="muted">Read-only · SELECT &amp; ASK</span>
+            </div>
+            <div class="editor-card">
+                <div class="editor-toolbar">
+                    <span class="editor-label">SPARQL EDITOR</span>
+                    <div class="editor-tools">
+                        <select id="queryExamples" aria-label="Contoh query">
+                            <option value="">Pilih contoh query...</option>
+                            <option value="triples">Get all triples</option>
+                            <option value="classes">Get all classes</option>
+                            <option value="properties">Get all properties</option>
+                            <option value="individuals">Get individuals</option>
+                            <option value="count">Count total triples</option>
+                            <option value="relationships">Explore relationships</option>
+                        </select>
+                        <button class="secondary" id="formatQuery" type="button">Format</button>
+                    </div>
+                </div>
+                <div class="editor">
+                    <div class="gutter" id="lineNumbers">1</div>
+                    <textarea id="sparqlInput" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SPARQL query editor">PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
+
+SELECT ?subject ?predicate ?object
+WHERE {
+  ?subject ?predicate ?object .
+}
+LIMIT 20</textarea>
+                </div>
+                <div class="editor-footer">
+                    <span class="left">Tip: gunakan SELECT untuk tabel hasil atau ASK untuk pertanyaan boolean.</span>
+                    <div class="run-actions">
+                        <button class="secondary" type="button" id="clearQuery">Clear</button>
+                        <button class="primary" type="button" id="runQuery">▶ Run query</button>
+                    </div>
+                </div>
+            </div>
+            <div class="results-card">
+                <div class="results-top">
+                    <h3>Query results</h3>
+                    <span class="result-meta" id="queryMeta">Belum ada query dijalankan.</span>
+                </div>
+                <div id="queryResults">
+                    <div class="empty" style="margin:16px">Hasil query akan ditampilkan di sini.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>Informatika Knowledge Explorer · Java · Spring Boot · Apache Jena · RDF / OWL · SPARQL</footer>
+    <script src="/js/app.js"></script>
+</body>
+</html>

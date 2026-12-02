@@ -1,0 +1,11 @@
+id/ac/ontology/OntologyIndex$EntityEntry.class
+id/ac/ontology/WebRouteController.class
+id/ac/ontology/NameNormalizer.class
+id/ac/ontology/QuerySynonymNormalizer.class
+id/ac/ontology/OntologyIndex.class
+id/ac/ontology/OntologyIndex$SearchHit.class
+id/ac/ontology/OntologyService.class
+id/ac/ontology/SearchController.class
+id/ac/ontology/IndonesianDateTimeFormatter.class
+id/ac/ontology/QuerySynonymNormalizer$ReplacementRule.class
+id/ac/ontology/OntologyApplication.class
