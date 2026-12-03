@@ -23,11 +23,11 @@ Bagus Muhammad Akbar S.ST., M.Kom.
   -> bagus-muhammad-akbar-s.jpg  (atau Dosen_Bagus_Muhammad_Akbar_S_ST_M_Kom.jpg)
 Bambang Yuwono S.T., M.T.
   -> bambang-yuwono.jpg  (atau Dosen_Bambang_Yuwono_S_T_M_T.jpg)
-Budi Raharjo
+Budi Raharjo # gak ketemu
   -> budi-raharjo.jpg  (atau Dosen_Budi_Raharjo.jpg)
 Budi Santosa S.Si., M.T.
   -> budi-santosa.jpg  (atau Dosen_Budi_Santosa_S_Si_M_T.jpg)
-Budi Suyanto S.T., M.Eng.
+Budi Suyanto S.T., M.Eng. # ketemu, tapi gaada yang jelas (cuman 1 foto)
   -> budi-suyanto.jpg  (atau Dosen_Budi_Suyanto_S_T_M_Eng.jpg)
 Daniel Eliazar Latumaerissa , S.Pd., M.Si.D.
   -> daniel-eliazar-latumaerissa-d.jpg  (atau Dosen_Daniel_Eliazar_Latumaerissa_S_Pd_M_Si_D.jpg)
@@ -37,7 +37,7 @@ Dhimas Arief D S.T., Ph.D.
   -> dhimas-arief-d.jpg  (atau Dosen_Dhimas_Arief_D_S_T_Ph_D.jpg)
 Dr. Ir. Putri Taqwa Prasetyaningrum,S.T., M.T., MCE., MCF.
   -> putri-taqwa-prasetyaningrum-mce-mcf.jpg  (atau Dosen_Dr_Ir_Putri_Taqwa_Prasetyaningrum_S_T_M_T_MCE_MCF.jpg)
-Dr. Suranto, S. Ag., M. A.
+Dr. Suranto, S. Ag., M. A. (ga ketemu)
   -> suranto-s-ag-m-a.jpg  (atau Dosen_Dr_Suranto_S_Ag_M_A.jpg)
 Drs. SETYO BUDI TAKARINA, M.Pd.
   -> setyo-budi-takarina.jpg  (atau Dosen_Drs_SETYO_BUDI_TAKARINA_M_Pd.jpg)
@@ -53,13 +53,13 @@ Heriyanto Dr. A.Md., S.Kom., M.Cs.
   -> heriyanto-a-md.jpg  (atau Dosen_Heriyanto_Dr_A_Md_S_Kom_M_Cs.jpg)
 Herlina Jayadianti Dr. S.T., M.T.
   -> herlina-jayadianti.jpg  (atau Dosen_Herlina_Jayadianti_Dr_S_T_M_T.jpg)
-Hermanto S.Pd., M.Hum.
+Hermanto S.Pd., M.Hum. (ga ketemu)
   -> hermanto-m-hum.jpg  (atau Dosen_Hermanto_S_Pd_M_Hum.jpg)
 Heru Cahya Rustamaji Dr. S.Si., M.T.
   -> heru-cahya-rustamaji.jpg  (atau Dosen_Heru_Cahya_Rustamaji_Dr_S_Si_M_T.jpg)
-JA. Dhanu Kosbyanto, M.Hum., Lic.Th
+JA. Dhanu Kosbyanto, M.Hum., Lic.Th (ga ketemu)
   -> ja-dhanu-kosbyanto-m-hum-lic-th.jpg  (atau Dosen_JA_Dhanu_Kosbyanto_M_Hum_Lic_Th.jpg)
-Mangaras Yanu F S.T., M.Eng.
+Mangaras Yanu F S.T., M.Eng. (ga nemu yang bener)
   -> mangaras-yanu-f.jpg  (atau Dosen_Mangaras_Yanu_F_S_T_M_Eng.jpg)
 Novrido Charibaldi Dr. S.Kom., M.Kom.
   -> novrido-charibaldi.jpg  (atau Dosen_Novrido_Charibaldi_Dr_S_Kom_M_Kom.jpg)
@@ -75,21 +75,21 @@ RICKY SANTOSO MUHARAM,S.Pd., M.Sos
   -> ricky-santoso-muharam-m-sos.jpg  (atau Dosen_RICKY_SANTOSO_MUHARAM_S_Pd_M_Sos.jpg)
 Rifki Indra P S.Kom., M.Eng.
   -> rifki-indra-p.jpg  (atau Dosen_Rifki_Indra_P_S_Kom_M_Eng.jpg)
-Rizki Kurniati Dr. S.Pd., M.Or.
+Rizki Kurniati Dr. S.Pd., M.Or. (ga ketemu)
   -> rizki-kurniati-m-or.jpg  (atau Dosen_Rizki_Kurniati_Dr_S_Pd_M_Or.jpg)
 Rochmat Husaini S.Kom., M.Kom.
   -> rochmat-husaini.jpg  (atau Dosen_Rochmat_Husaini_S_Kom_M_Kom.jpg)
-Rudi Cahyadi S.Si., M.T.
-  -> rudi-cahyadi.jpg  (atau Dosen_Rudi_Cahyadi_S_Si_M_T.jpg)
+Rudy Cahyadi S.Si., M.T.
+  -> rudy-cahyadi.jpg  (atau Dosen_Rudy_Cahyadi_S_Si_M_T.jpg)
 Sumintarsih S.Pd., M.Or.
   -> sumintarsih-m-or.jpg  (atau Dosen_Sumintarsih_S_Pd_M_Or.jpg)
-Umar Hidayat M.Ag.
+Umar Hidayat M.Ag. (ga ketemu)
   -> umar-hidayat-m-ag.jpg  (atau Dosen_Umar_Hidayat_M_Ag.jpg)
 Uning Lestari, S.T., M.Kom.
   -> uning-lestari.jpg  (atau Dosen_Uning_Lestari_S_T_M_Kom.jpg)
-Wahyu Wibowo Eko Y. S.Pd., M.M., M.Or.
+Wahyu Wibowo Eko Y. S.Pd., M.M., M.Or. (ga ketemu)
   -> wahyu-wibowo-eko-y-m-or.jpg  (atau Dosen_Wahyu_Wibowo_Eko_Y_S_Pd_M_M_M_Or.jpg)
 Wilis Kaswidjanti S.Si., M.Kom.
   -> wilis-kaswidjanti.jpg  (atau Dosen_Wilis_Kaswidjanti_S_Si_M_Kom.jpg)
-Yuli Fauziah S.T., M.T.
+Yuli Fauziah S.T., M.T. (ga ketemu)
   -> yuli-fauziah.jpg  (atau Dosen_Yuli_Fauziah_S_T_M_T.jpg)
