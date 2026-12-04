@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@source "../../resources/static/index.html";
+@source "../../resources/static/js/app.js";
+
+@theme {
+    --color-navy-950: #061326;
+    --color-navy-900: #0b1f3a;
+    --color-navy-800: #102a4d;
+    --color-navy-700: #1a3b68;
+    --color-navy-600: #254f88;
+    --color-navy-500: #3567ab;
+    --color-navy-200: #cbd8ec;
+    --color-navy-100: #e6edf7;
+    --color-navy-50: #f3f6fb;
+}
+
+@layer base {
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        background-color: #ffffff;
+        color: #0b1f3a;
+    }
+}
+
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+}
+
+mark.hl {
+    background-color: #fef08a;
+    color: #0b1f3a;
+    padding: 0 3px;
+    border-radius: 4px;
+}
+
+/* Custom utility transitions and scrollbars */
+.editor-textarea::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.editor-textarea::-webkit-scrollbar-thumb {
+    background: #254f88;
+    border-radius: 4px;
+}
