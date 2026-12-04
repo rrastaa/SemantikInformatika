@@ -644,6 +644,12 @@ public class OntologyService {
                         row.put("subtitle", entry.subtitle);
                         row.put("properties", entry.cardProperties);
                         row.put("relationCount", entry.relationCount);
+                        if ("Dosen".equals(entry.primaryType)) {
+                            String photoUrl = resolveLecturerPhotoUrl(entry.localName, entry.normalizedName);
+                            if (photoUrl != null) {
+                                row.put("photoUrl", photoUrl);
+                            }
+                        }
                     }
                 }
                 if (sol.contains("name") && sol.get("name").isLiteral()) {
